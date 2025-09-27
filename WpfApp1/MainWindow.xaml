@@ -1,0 +1,88 @@
+﻿<Window x:Class="WpfApp1.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Sistema de Gestión de Clientes - Neptuno" 
+        Height="650" Width="1000"
+        WindowStartupLocation="CenterScreen"
+        ResizeMode="CanResize">
+
+    <Window.Resources>
+        <Style TargetType="Button">
+            <Setter Property="Padding" Value="15,10"/>
+            <Setter Property="Margin" Value="10"/>
+            <Setter Property="Background" Value="#2196F3"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="FontSize" Value="14"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Style.Triggers>
+                <Trigger Property="IsMouseOver" Value="True">
+                    <Setter Property="Background" Value="#1976D2"/>
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+
+        <Style TargetType="DataGrid">
+            <Setter Property="AutoGenerateColumns" Value="False"/>
+            <Setter Property="CanUserAddRows" Value="False"/>
+            <Setter Property="IsReadOnly" Value="True"/>
+            <Setter Property="SelectionMode" Value="Single"/>
+            <Setter Property="GridLinesVisibility" Value="Horizontal"/>
+            <Setter Property="AlternatingRowBackground" Value="#F5F5F5"/>
+            <Setter Property="HeadersVisibility" Value="Column"/>
+        </Style>
+    </Window.Resources>
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <!-- Título -->
+        <Border Grid.Row="0" Background="#1565C0" Padding="20">
+            <TextBlock Text="Sistema de Gestión de Clientes - Base de Datos Neptuno" 
+                      FontSize="24" FontWeight="Bold" 
+                      Foreground="White" TextAlignment="Center"/>
+        </Border>
+
+        <!-- Botones de Acción -->
+        <WrapPanel Grid.Row="1" Orientation="Horizontal" 
+                  HorizontalAlignment="Center" Margin="20">
+            <Button Name="btnNuevoCliente" Content="📝 Nuevo Cliente" 
+                   Click="btnNuevoCliente_Click" Background="#4CAF50"/>
+            <Button Name="btnActualizarCliente" Content="✏️ Actualizar Cliente" 
+                   Click="btnActualizarCliente_Click" Background="#FF9800"/>
+            <Button Name="btnEliminarCliente" Content="🗑️ Eliminar Cliente" 
+                   Click="btnEliminarCliente_Click" Background="#F44336"/>
+            <Button Name="btnRefrescar" Content="🔄 Refrescar" 
+                   Click="btnRefrescar_Click" Background="#9C27B0"/>
+        </WrapPanel>
+      
+        <!-- DataGrid para mostrar clientes SIN NombreCompañía -->
+        <DataGrid Grid.Row="2" Name="dgClientes" Margin="20">
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="ID Cliente" Binding="{Binding idCliente}" Width="100"/>
+                <DataGridTextColumn Header="Contacto" Binding="{Binding NombreContacto}" Width="150"/>
+                <DataGridTextColumn Header="Cargo" Binding="{Binding CargoContacto}" Width="120"/>
+                <DataGridTextColumn Header="Dirección" Binding="{Binding Direccion}" Width="180"/>
+                <DataGridTextColumn Header="Ciudad" Binding="{Binding Ciudad}" Width="120"/>
+                <DataGridTextColumn Header="Región" Binding="{Binding Region}" Width="100"/>
+                <DataGridTextColumn Header="País" Binding="{Binding Pais}" Width="100"/>
+                <DataGridTextColumn Header="Teléfono" Binding="{Binding Telefono}" Width="120"/>
+                <DataGridTextColumn Header="Fax" Binding="{Binding Fax}" Width="100"/>
+            </DataGrid.Columns>
+        </DataGrid>
+
+        <!-- Barra de estado -->
+        <StatusBar Grid.Row="3" Background="#EEEEEE">
+            <StatusBarItem>
+                <TextBlock Name="txtStatus" Text="Listo. Selecciona una acción." 
+                          Foreground="#666"/>
+            </StatusBarItem>
+        </StatusBar>
+    </Grid>
+</Window>

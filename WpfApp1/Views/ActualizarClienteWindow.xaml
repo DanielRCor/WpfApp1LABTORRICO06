@@ -1,0 +1,87 @@
+﻿<Window x:Class="WpfApp1.Views.ActualizarClienteWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Actualizar Cliente" Height="550" Width="500"
+        WindowStartupLocation="CenterOwner" ResizeMode="NoResize">
+
+    <Window.Resources>
+        <Style TargetType="Label">
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Margin" Value="0,5,0,2"/>
+        </Style>
+        <Style TargetType="TextBox">
+            <Setter Property="Padding" Value="8"/>
+            <Setter Property="Margin" Value="0,0,0,10"/>
+            <Setter Property="Height" Value="30"/>
+            <Setter Property="BorderBrush" Value="#CCCCCC"/>
+        </Style>
+        <Style TargetType="Button">
+            <Setter Property="Padding" Value="20,8"/>
+            <Setter Property="Margin" Value="10"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Cursor" Value="Hand"/>
+        </Style>
+    </Window.Resources>
+
+    <Grid Margin="20">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <TextBlock Grid.Row="0" Text="Actualizar Cliente" 
+                  FontSize="20" FontWeight="Bold" 
+                  HorizontalAlignment="Center" Margin="0,0,0,20"
+                  Foreground="#FF9800"/>
+
+        <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto">
+            <StackPanel>
+                <Label Content="ID Cliente:"/>
+                <TextBox Name="txtIdCliente" IsReadOnly="True" Background="#F5F5F5"/>
+
+                <!-- Campos opcionales - SIN NombreCompañía -->
+                <Label Content="Nombre del Contacto:"/>
+                <TextBox Name="txtNombreContacto" MaxLength="100"/>
+
+                <Label Content="Cargo del Contacto:"/>
+                <TextBox Name="txtCargoContacto" MaxLength="100"/>
+
+                <Label Content="Dirección:"/>
+                <TextBox Name="txtDireccion" MaxLength="100"/>
+
+                <Label Content="Ciudad:"/>
+                <TextBox Name="txtCiudad" MaxLength="100"/>
+
+                <Label Content="Región:"/>
+                <TextBox Name="txtRegion" MaxLength="100"/>
+
+                <Label Content="Código Postal:"/>
+                <TextBox Name="txtCodPostal" MaxLength="100"/>
+
+                <Label Content="País:"/>
+                <TextBox Name="txtPais" MaxLength="100"/>
+
+                <Label Content="Teléfono:"/>
+                <TextBox Name="txtTelefono" MaxLength="100"/>
+
+                <Label Content="Fax:"/>
+                <TextBox Name="txtFax" MaxLength="30"/>
+
+                <TextBlock Text="Todos los campos son opcionales" 
+                          FontStyle="Italic" Foreground="Green" 
+                          Margin="0,10,0,0"/>
+            </StackPanel>
+        </ScrollViewer>
+
+        <StackPanel Grid.Row="2" Orientation="Horizontal" 
+                   HorizontalAlignment="Center" Margin="0,20,0,0">
+            <Button Name="btnActualizar" Content="💾 Actualizar" 
+                   Background="#FF9800" Foreground="White" 
+                   Click="btnActualizar_Click"/>
+            <Button Name="btnCancelar" Content="❌ Cancelar" 
+                   Background="#757575" Foreground="White" 
+                   Click="btnCancelar_Click"/>
+        </StackPanel>
+    </Grid>
+</Window>
